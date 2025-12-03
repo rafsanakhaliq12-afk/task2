@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Profile</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>Smart Student Dashboard</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="container my-5 d-flex justify-content-center">
+    <div class="form-box">
+        <h2 class="text-center form-title mb-4"><i class="fas fa-user-circle me-2"></i>Student Profile</h2>
+        <form id="profileForm">
+
+            <label class="form-label">Name</label>
+            <input type="text" id="name" class="form-control mb-3" placeholder="Enter your full name">
+
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control mb-3" placeholder="Enter your email address">
+
+            <label class="form-label">Phone</label>
+            <input type="text" id="phone" class="form-control mb-3" placeholder="Enter your phone number">
+
+            <label class="form-label">Class</label>
+            <input type="text" id="class" class="form-control mb-4" placeholder="Enter your class">
+
+            <button type="submit" class="btn save-btn w-100">
+                <i class="fas fa-save me-2"></i>Save Profile
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+$("#profileForm").submit(function(e){
+    e.preventDefault();
+
+    let name = $("#name").val().trim();
+    let email = $("#email").val().trim();
+    let phone = $("#phone").val().trim();
+    let className = $("#class").val().trim();
+
+    // Reset errors
+    $(".form-control").removeClass("is-invalid");
+    $(".error-text").remove();
+
+    
+    if(name.length < 3){
+        return showError("#name", "Name must be at least 3 characters.");
+    }
+    if(name.length > 30){
+        return showError("#name", "Name cannot exceed 30 characters.");
+    }
+    if(!/^[A-Za-z ]+$/.test(name)){
+        return showError("#name", "Name must contain only alphabets.");
+    }
+    if(name.includes("  ")){
+        return showError("#name", "Name contains extra spaces.");
+    }
+    if(name.startsWith(" ") || name.endsWith(" ")){
+        return showError("#name", "Name cannot begin or end with spaces.");
+    }
+
+    const emailPattern =
+        /^[a-zA-Z][a-zA-Z0-9._%+-]{2,}@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    if(!emailPattern.test(email)){
+        return showError("#email", "Enter a valid email format (example@mail.com)");
+    }
+    if(email.includes(" ")){
+        return showError("#email", "Email cannot contain spaces.");
+    }
+
+    
+    
+    if(!/^[0-9]+$/.test(phone)){
+        return showError("#phone", "Phone must contain digits only.");
+    }
+    if(phone.length < 10 || phone.length > 15){
+        return showError("#phone", "Phone must be 10–15 digits long.");
+    }
+    if(phone.startsWith("0")){
+        return showError("#phone", "Phone number cannot start with 0.");
+    }
+
+    
+    if(className === ""){
+        return showError("#class", "Class is required.");
+    }
+    if(!/^[A-Za-z0-9 -]+$/.test(className)){
+        return showError("#class", "Class contains invalid characters.");
+    }
+    if(className.length > 10){
+        return showError("#class", "Class cannot exceed 10 characters.");
+    }
+    localStorage.setItem("name", name);
+    localStorage.setItem("email", email);
+    localStorage.setItem("phone", phone);
+    localStorage.setItem("class", className);
+
+    
+    $("<div class='alert alert-success mt-3'>Profile saved successfully!</div>")
+        .insertAfter("#profileForm")
+        .delay(3000)
+        .fadeOut();
+
+});
+
+
+function showError(field, message){
+    $(field).addClass("is-invalid");
+
+    $("<small class='text-danger error-text'>" + message + "</small>")
+        .insertAfter(field);
+
+  
+    $('html, body').animate({
+        scrollTop: $(field).offset().top - 80
+    }, 400);
+
+    return false;
+}
+</script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
